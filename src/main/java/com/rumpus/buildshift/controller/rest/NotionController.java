@@ -1,8 +1,8 @@
 package com.rumpus.buildshift.controller.rest;
 
 import com.rumpus.common.Controller.Integrations.AbstractNotionIntegrationController;
-import com.rumpus.common.Integrations.NotionIntegration;
-import com.rumpus.common.Integrations.NotionIntegrationRegistry;
+import com.rumpus.common.Integrations.notion.NotionIntegration;
+import com.rumpus.common.Integrations.notion.NotionIntegrationRegistry;
 
 import java.util.Map;
 

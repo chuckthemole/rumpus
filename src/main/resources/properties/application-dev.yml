@@ -8,6 +8,7 @@ spring:
       - classpath:properties/dev/app.yml
       - classpath:properties/dev/tables.yml
       - classpath:properties/dev/auth-roles.yml
+      - classpath:properties/dev/integrations.yml
   devtools:
     restart:
       enabled: true

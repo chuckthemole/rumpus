@@ -5,8 +5,11 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
 import com.rumpus.common.Config.Server.ServerPortConfig;
+import com.rumpus.common.Config.Integration.GitHub.GitHubConfig;
+import com.rumpus.common.Config.IssueTracker.IssueTrackerConfig;
 import com.rumpus.common.Config.Server.ServerConfig;
 import com.rumpus.common.Config.Session.CommonJdbcHttpSessionConfig;
+import com.rumpus.common.Config.Time.TimeConfig;
 import com.rumpus.common.Config.User.AuthRolesConfig;
 import com.rumpus.common.Security.Authentication.AuthenticationChecker;
 
@@ -16,6 +19,9 @@ import com.rumpus.common.Security.Authentication.AuthenticationChecker;
         ServerConfig.class,
         ServerPortConfig.class,
         AuthRolesConfig.class,
+        TimeConfig.class,
+        GitHubConfig.class,
+        IssueTrackerConfig.class
 })
 public class SharedConfig {
 

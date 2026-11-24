@@ -16,10 +16,10 @@ import com.rumpus.common.Config.Integration.Notion.NotionProperties;
 import com.rumpus.common.Config.Logging.LoggingConfig;
 import com.rumpus.common.Config.Security.SecurityConfig;
 import com.rumpus.common.Config.Views.ViewsConfig;
-import com.rumpus.common.Integrations.NotionIntegration;
-import com.rumpus.common.Integrations.NotionIntegrationLoader;
-import com.rumpus.common.Integrations.NotionIntegrationRegistry;
-import com.rumpus.common.Integrations.NotionResourceType;
+import com.rumpus.common.Integrations.notion.NotionIntegration;
+import com.rumpus.common.Integrations.notion.NotionIntegrationLoader;
+import com.rumpus.common.Integrations.notion.NotionIntegrationRegistry;
+import com.rumpus.common.Integrations.notion.NotionResourceType;
 import com.rumpus.common.Log.ICommonLogger.LogLevel;
 
 @Configuration
