@@ -13,6 +13,7 @@ import com.rumpus.common.Config.Session.CommonJdbcHttpSessionConfig;
 import com.rumpus.common.Config.Time.TimeConfig;
 import com.rumpus.common.Config.User.AuthRolesConfig;
 import com.rumpus.common.Security.Authentication.AuthenticationChecker;
+import com.rumpus.common.Exception.GlobalApiExceptionHandler;
 
 @Configuration
 @Import({
@@ -23,7 +24,8 @@ import com.rumpus.common.Security.Authentication.AuthenticationChecker;
         TimeConfig.class,
         GitHubConfig.class,
         IssueTrackerConfig.class,
-        EventLogConfig.class
+        EventLogConfig.class,
+        GlobalApiExceptionHandler.class
 })
 public class SharedConfig {
 
