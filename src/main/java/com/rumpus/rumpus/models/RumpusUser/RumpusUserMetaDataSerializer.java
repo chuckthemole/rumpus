@@ -7,10 +7,15 @@ import com.google.gson.stream.JsonToken;
 import com.google.gson.stream.JsonWriter;
 
 import com.rumpus.common.Builder.LogBuilder;
+import com.rumpus.common.Log.CommonLogging;
+import com.rumpus.common.Log.ICommonLogger;
 import com.rumpus.common.Model.AbstractMetaDataSerializer;
 import com.rumpus.common.User.AbstractCommonUserMetaData;
 
 public class RumpusUserMetaDataSerializer extends AbstractMetaDataSerializer<RumpusUserMetaData> {
+
+    private static final ICommonLogger LOGGER = CommonLogging
+            .createLogger(RumpusUserMetaDataSerializer.class);
 
     public RumpusUserMetaDataSerializer() {
         super(SerializationType.JSON);
@@ -20,7 +25,7 @@ public class RumpusUserMetaDataSerializer extends AbstractMetaDataSerializer<Rum
     public void writeJson(JsonWriter out, RumpusUserMetaData object) throws IOException {
         final String log = LogBuilder.logBuilderFromStringArgs(RumpusUserMetaData.class,
                 "RumpusUserMetaData::createTypeAdapter()::write()").toString();
-        LOG(log);
+        LOGGER.infoLevel(log);
         out.beginObject();
         out.name(AbstractCommonUserMetaData.USER_CREATION_DATE_TIME);
         out.value(object.getStandardFormattedCreationTime());
@@ -35,7 +40,7 @@ public class RumpusUserMetaDataSerializer extends AbstractMetaDataSerializer<Rum
     public RumpusUserMetaData readJson(JsonReader in) throws IOException {
         final String log = LogBuilder.logBuilderFromStringArgs(RumpusUserMetaData.class,
                 "RumpusUserMetaData::createTypeAdapter()::read()").toString();
-        LOG(log);
+        LOGGER.infoLevel(log);
         RumpusUserFactory factory = new RumpusUserFactory();
         RumpusUserMetaData userMetaData = factory.createMetaData();
         in.beginObject();

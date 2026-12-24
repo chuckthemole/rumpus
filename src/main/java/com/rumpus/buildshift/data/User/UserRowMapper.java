@@ -1,5 +1,6 @@
 package com.rumpus.buildshift.data.User;
 
+import com.rumpus.common.ICommon;
 import com.rumpus.common.Blob.BlobUtil;
 import com.rumpus.common.Dao.jdbc.AbstractJdbcRowMapper;
 import com.rumpus.common.util.Pair;
@@ -29,14 +30,14 @@ public class UserRowMapper extends AbstractJdbcRowMapper<User> {
             int row = resultSetAndRow.getSecond();
 
             try {
-                UUID userId = UUID.fromString(rs.getString(ID));
-                String email = rs.getString(EMAIL);
-                String username = rs.getString(USERNAME);
-                String password = rs.getString(PASSWORD);
+                UUID userId = UUID.fromString(rs.getString(ICommon.ID));
+                String email = rs.getString(ICommon.EMAIL);
+                String username = rs.getString(ICommon.USERNAME);
+                String password = rs.getString(ICommon.PASSWORD);
 
                 UserFactory userFactory = new UserFactory();
 
-                Blob blob = rs.getBlob(USER_META_DATA);
+                Blob blob = rs.getBlob(ICommon.USER_META_DATA);
                 UserMetaData metaData;
 
                 if (blob != null) {

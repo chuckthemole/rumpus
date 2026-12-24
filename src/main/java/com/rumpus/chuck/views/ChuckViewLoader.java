@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import com.rumpus.common.ICommon;
 import com.rumpus.common.util.Pair;
 import com.rumpus.common.views.Footer;
 import com.rumpus.common.views.Header;
@@ -62,13 +63,13 @@ public class ChuckViewLoader extends AbstractViews {
             this.footer.add(column.getFirst(), column.getSecond());
         }
 
-        return SUCCESS;
+        return ICommon.SUCCESS;
     }
 
     @Override
     protected int initUserTable() {
         super.userTable = new ComponentUserTable(CSS_FRAMEWORK);
-        return SUCCESS;
+        return ICommon.SUCCESS;
     }
 
     @Override
@@ -98,14 +99,14 @@ public class ChuckViewLoader extends AbstractViews {
                         NavbarItem.createAsReactComponent("Logout", "Logout", true,
                                 Map.of("redirectTo", "/api/user"))));
         super.header = Header.create(navbarBrand, navbarItemsStart, navbarItemsEnd);
-        return SUCCESS;
+        return ICommon.SUCCESS;
     }
 
     @Override
     protected int initBody() {
         super.landingPageBody = AbstractHtmlObject.createEmptyAbstractHtmlObject()
                 .addChild(Block.createWithBody("Test this out!"));
-        return SUCCESS;
+        return ICommon.SUCCESS;
     }
 
     @Override
@@ -116,13 +117,13 @@ public class ChuckViewLoader extends AbstractViews {
                 com.rumpus.common.views.Resource.ResourceType.IMAGE,
                 com.rumpus.common.views.Resource.StorageType.LOCAL,
                 "https://bulma.io/images/bulma-logo.png");
-        return SUCCESS;
+        return ICommon.SUCCESS;
     }
 
     @Override
     protected int initTemplates() {
         // TODO
-        return SUCCESS;
+        return ICommon.SUCCESS;
     }
 
     @Override

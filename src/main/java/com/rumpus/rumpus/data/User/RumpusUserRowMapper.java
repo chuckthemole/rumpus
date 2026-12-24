@@ -1,5 +1,6 @@
 package com.rumpus.rumpus.data.User;
 
+import com.rumpus.common.ICommon;
 import com.rumpus.common.Dao.jdbc.AbstractJdbcRowMapper;
 import com.rumpus.common.util.Pair;
 import com.rumpus.rumpus.models.RumpusUser.RumpusUser;
@@ -30,14 +31,14 @@ public class RumpusUserRowMapper extends AbstractJdbcRowMapper<RumpusUser> {
             int row = resultSetAndRow.getSecond();
 
             try {
-                UUID userId = UUID.fromString(rs.getString(ID));
-                String email = rs.getString(EMAIL);
-                String username = rs.getString(USERNAME);
-                String password = rs.getString(PASSWORD);
+                UUID userId = UUID.fromString(rs.getString(ICommon.ID));
+                String email = rs.getString(ICommon.EMAIL);
+                String username = rs.getString(ICommon.USERNAME);
+                String password = rs.getString(ICommon.PASSWORD);
 
                 RumpusUserFactory userFactory = new RumpusUserFactory();
 
-                byte[] metadataBytes = rs.getBytes(USER_META_DATA);
+                byte[] metadataBytes = rs.getBytes(ICommon.USER_META_DATA);
                 RumpusUserMetaData metaData;
 
                 if (metadataBytes != null) {

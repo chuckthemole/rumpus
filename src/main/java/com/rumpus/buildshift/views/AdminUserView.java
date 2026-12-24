@@ -1,5 +1,6 @@
 package com.rumpus.buildshift.views;
 
+import com.rumpus.common.ICommon;
 import com.rumpus.common.views.CSSFramework.Bulma.CSS.Layout.BulmaTile;
 import com.rumpus.common.views.Component.AbstractTile;
 import com.rumpus.common.views.Html.AbstractHtmlObject;
@@ -21,10 +22,10 @@ public class AdminUserView extends AbstractUserTemplate<User, UserMetaData> {
         UserFactory userFactory = new UserFactory();
         return new AdminUserView(
                 userFactory.createUser(
-                        EMPTY_UUID,
-                        USERNAME,
-                        EMAIL,
-                        PASSWORD,
+                        ICommon.EMPTY_UUID,
+                        ICommon.USERNAME,
+                        ICommon.EMAIL,
+                        ICommon.PASSWORD,
                         null),
                 userFactory);
     }

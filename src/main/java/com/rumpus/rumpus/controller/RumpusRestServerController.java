@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.rumpus.common.Controller.ICommonController;
+import com.rumpus.common.Log.CommonLogging;
+import com.rumpus.common.Log.ICommonLogger;
 import com.rumpus.common.Server.AbstractServer;
 import com.rumpus.common.Session.CommonSession;
 
@@ -19,6 +21,9 @@ import jakarta.servlet.http.HttpSession;
 @RequestMapping(ICommonController.PATH_SERVER_API)
 public class RumpusRestServerController extends RumpusRestController {
 
+    private static final ICommonLogger LOGGER = CommonLogging
+            .createLogger(RumpusRestServerController.class);
+
     @Autowired
     public RumpusRestServerController() {
 
@@ -26,8 +31,9 @@ public class RumpusRestServerController extends RumpusRestController {
 
     @GetMapping(value = "/start/{server}")
     public ResponseEntity<CommonSession> startServer(@PathVariable("server")
-    String serverName, HttpServletRequest request) {
-        LOG("RumpusRestServerController::startServer()");
+    String serverName,
+            HttpServletRequest request) {
+        LOGGER.infoLevel("RumpusRestServerController::startServer()");
         HttpSession session = request.getSession();
         if (!this.serverManager.containsKey(serverName)) {
             session.setAttribute("server status", "Server not found: " + serverName);
@@ -42,8 +48,9 @@ public class RumpusRestServerController extends RumpusRestController {
 
     @GetMapping(value = "/stop/{server}")
     public ResponseEntity<CommonSession> stopServer(@PathVariable("server")
-    String serverName, HttpServletRequest request) {
-        LOG("RumpusRestServerController::stopServer()");
+    String serverName,
+            HttpServletRequest request) {
+        LOGGER.infoLevel("RumpusRestServerController::stopServer()");
         HttpSession session = request.getSession();
         if (!this.serverManager.containsKey(serverName)) {
             session.setAttribute("server status", "Server not found: " + serverName);
@@ -51,7 +58,8 @@ public class RumpusRestServerController extends RumpusRestController {
                     HttpStatus.NOT_FOUND);
         }
         this.serverManager.stopServer(serverName);
-        LOG("Server status in controller: " + this.serverManager.getServerStatus(serverName));
+        LOGGER.infoLevel(
+                "Server status in controller: " + this.serverManager.getServerStatus(serverName));
         session.setAttribute("server status", this.serverManager.getServerStatus(serverName));
         return new ResponseEntity<CommonSession>(CommonSession.createFromHttpSession(session),
                 HttpStatus.ACCEPTED);
@@ -59,7 +67,7 @@ public class RumpusRestServerController extends RumpusRestController {
 
     @GetMapping(value = "/get_servers")
     public java.util.List<AbstractServer> getServers(HttpServletRequest request) {
-        LOG("RumpusRestServerController::getServers()");
+        LOGGER.infoLevel("RumpusRestServerController::getServers()");
         return this.serverManager.getAll();
     }
 

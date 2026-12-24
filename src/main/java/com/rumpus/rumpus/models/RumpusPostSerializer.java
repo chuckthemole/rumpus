@@ -4,7 +4,7 @@ import java.io.IOException;
 
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import com.rumpus.common.Model.AbstractModel.AbstractModelSerializer;
+import com.rumpus.common.Model.AbstractModelSerializer;
 
 public class RumpusPostSerializer extends AbstractModelSerializer<RumpusPost> {
 

@@ -19,8 +19,9 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import com.rumpus.common.Controller.ICommonController;
+import com.rumpus.common.Log.CommonLogging;
+import com.rumpus.common.Log.ICommonLogger;
 import com.rumpus.common.Log.ICommonLogger.LogLevel;
-import com.rumpus.common.AbstractCommonObject;
 import com.rumpus.common.ICommon;
 import com.rumpus.common.Config.Security.CorsProperties;
 import com.rumpus.common.Config.Security.OAuth2.Google.OAuth2Properties;
@@ -53,7 +54,9 @@ import jakarta.servlet.http.HttpServletResponse;
         OAuth2Properties.class,
         OAuth2HandlerProperties.class
 })
-public class WebSecurityConfig extends AbstractCommonObject {
+public class WebSecurityConfig {
+
+    private static final ICommonLogger LOGGER = CommonLogging.createLogger(WebSecurityConfig.class);
 
     /** Accumulates bean initialization debug info for PostConstruct logging. */
     private final StringBuilder postConstructDebug = new StringBuilder();
@@ -118,12 +121,12 @@ public class WebSecurityConfig extends AbstractCommonObject {
                 .formLogin(form -> form
                         .loginProcessingUrl("/auth/login") // Matches frontend call
                         .successHandler((request, response, authentication) -> {
-                            LOG(WebSecurityConfig.class, LogLevel.DEBUG,
+                            LOGGER.logAtLevel(LogLevel.DEBUG,
                                     "User logged in: " + authentication.getName());
                             response.setStatus(HttpServletResponse.SC_OK);
                         })
                         .failureHandler((request, response, exception) -> {
-                            LOG(WebSecurityConfig.class, LogLevel.WARN,
+                            LOGGER.logAtLevel(LogLevel.WARN,
                                     "Login failed: " + exception.getMessage());
                             response.sendError(HttpServletResponse.SC_UNAUTHORIZED);
                         })
@@ -243,8 +246,8 @@ public class WebSecurityConfig extends AbstractCommonObject {
      */
     @PostConstruct
     public void logPostConstructStatus() {
-        LOG(WebSecurityConfig.class, LogLevel.INFO, "===== WebSecurityConfig PostConstruct =====");
-        LOG(WebSecurityConfig.class, LogLevel.INFO, postConstructDebug.toString());
+        LOGGER.logAtLevel(LogLevel.INFO, "===== WebSecurityConfig PostConstruct =====");
+        LOGGER.logAtLevel(LogLevel.INFO, postConstructDebug.toString());
     }
 
     // ============================================================
@@ -252,7 +255,7 @@ public class WebSecurityConfig extends AbstractCommonObject {
     // ============================================================
 
     private static void LOG_THIS(String... msg) {
-        LOG(WebSecurityConfig.class, LogLevel.DEBUG, msg);
+        LOGGER.logAtLevel(LogLevel.DEBUG, msg);
     }
 
     @Override

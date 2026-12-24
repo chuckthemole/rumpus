@@ -4,6 +4,8 @@ import com.rumpus.common.Controller.ICommonController;
 import com.rumpus.common.Forum.ForumPost;
 import com.rumpus.common.Forum.ForumPostNode;
 import com.rumpus.common.Forum.ForumThread;
+import com.rumpus.common.Log.CommonLogging;
+import com.rumpus.common.Log.ICommonLogger;
 import com.rumpus.common.Log.LogItem.LogItem;
 import com.rumpus.common.Log.LogItem.LogItemCollection;
 import com.rumpus.common.Session.CommonSession;
@@ -40,6 +42,9 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping(ICommonController.PATH_API)
 public class RumpusRestController extends AbstractRumpusRestController {
 
+    private static final ICommonLogger LOGGER = CommonLogging
+            .createLogger(RumpusRestController.class);
+
     @Autowired
     public RumpusRestController() {
     }
@@ -52,9 +57,9 @@ public class RumpusRestController extends AbstractRumpusRestController {
     @PostMapping(value = ICommonController.PATH_LOG_ACTION)
     public ResponseEntity<CommonSession> logAction(@RequestBody
     LogItem logItem, HttpServletRequest request) {
-        LOG("RumpusRestController POST: /log_action");
+        LOGGER.infoLevel("RumpusRestController POST: /log_action");
         HttpSession session = request.getSession();
-        LOG(logItem.toString());
+        LOGGER.infoLevel(logItem.toString());
         this.logManager.log(logItem);
 
         ResponseEntity<CommonSession> re = new ResponseEntity<>(new CommonSession(session),
@@ -66,12 +71,12 @@ public class RumpusRestController extends AbstractRumpusRestController {
     public ResponseEntity<LogItemCollection> getLogsForPage(@PathVariable("page")
     String page,
             HttpServletRequest request) {
-        LOG("RumpusRestController GET: /logs");
+        LOGGER.infoLevel("RumpusRestController GET: /logs");
         LogItemCollection logs = this.logManager.get(page);
         if (logs == null || logs.isEmpty()) {
-            LOG("No logs found for page: " + page);
+            LOGGER.infoLevel("No logs found for page: " + page);
         }
-        LOG("Successfully retrieved logs for page: " + page + "");
+        LOGGER.infoLevel("Successfully retrieved logs for page: " + page + "");
         return new ResponseEntity<>(logs, HttpStatus.CREATED);
     }
 
@@ -81,14 +86,14 @@ public class RumpusRestController extends AbstractRumpusRestController {
         HttpSession session = request.getSession();
         this.forumThreadManager.get(IRumpus.ADMIN_FORUM_THREAD_ID)
                 .addToSequence(ForumPostNode.createNodeFromForumPost(forumPost));
-        LOG(forumPost.toString());
+        LOGGER.infoLevel(forumPost.toString());
         return new ResponseEntity<>(new CommonSession(session), HttpStatus.CREATED);
     }
 
     @GetMapping(value = "/admin/forum_posts")
     public ResponseEntity<java.util.List<ForumPost>> getAdminForumThread(
             Authentication authentication) {
-        LOG("RumpusRestController GET: /admin/forum_posts");
+        LOGGER.infoLevel("RumpusRestController GET: /admin/forum_posts");
         if (authentication != null) {
             if (this.forumThreadManager != null) {
                 final ForumThread forumThread = this.forumThreadManager
@@ -99,7 +104,7 @@ public class RumpusRestController extends AbstractRumpusRestController {
                 }
             }
         }
-        LOG("Error: unable to get admin forum posts");
+        LOGGER.infoLevel("Error: unable to get admin forum posts");
         return null;
     }
 
@@ -116,20 +121,20 @@ public class RumpusRestController extends AbstractRumpusRestController {
 
     // @GetMapping(value = "/python")
     // public ResponseEntity<String> getPython() {
-    // LOG("RumpusRestController::getPython()");
+    // LOGGER.infoLevel("RumpusRestController::getPython()");
     // this.pythonInterpreter.execfile("src/main/python/voice_assistant.py");
     // return new ResponseEntity<String>("test", HttpStatus.ACCEPTED);
     // }
 
     @GetMapping(value = "/current_base_path")
     public ResponseEntity<String> currentBasePath() {
-        LOG("RumpusRestController::getCurrentBasePath()");
+        LOGGER.infoLevel("RumpusRestController::getCurrentBasePath()");
         return new ResponseEntity<String>(this.getBasePath(), HttpStatus.ACCEPTED);
     }
 
     // @GetMapping(value = "/start_python")
     // public ResponseEntity<String> startPythonServer() {
-    // LOG("RumpusRestController::startPythonServer()");
+    // LOGGER.infoLevel("RumpusRestController::startPythonServer()");
     // AbstractServer server = this.serverManager.get("PycommonServer");
     // server.start();
     // final String status = server.isRunning() ? "python server is running" :
@@ -139,7 +144,7 @@ public class RumpusRestController extends AbstractRumpusRestController {
 
     // @GetMapping(value = "/stop_python")
     // public ResponseEntity<String> stopPythonServer() {
-    // LOG("RumpusRestController::stopPythonServer()");
+    // LOGGER.infoLevel("RumpusRestController::stopPythonServer()");
     // AbstractServer server = this.serverManager.get("PycommonServer");
     // server.stop();
     // final String status = server.isRunning() ? "python server is running" :
@@ -160,8 +165,8 @@ public class RumpusRestController extends AbstractRumpusRestController {
 
     // @RequestMapping(value = "/login", method = RequestMethod.POST)
     // public Authentication login(@RequestBody RumpusUser userRequest) {
-    // LOG("RumpusRestController::login()");
-    // LOG(userRequest.toString());
+    // LOGGER.infoLevel("RumpusRestController::login()");
+    // LOGGER.infoLevel(userRequest.toString());
     // Authentication authentication = this.authManager.authenticate(new
     // UsernamePasswordAuthenticationToken(userRequest.getUsername(),
     // userRequest.getPassword()));
@@ -182,7 +187,7 @@ public class RumpusRestController extends AbstractRumpusRestController {
     // 6/5/2023
     @GetMapping("/login_failure")
     public String loginFailure() {
-        LOG("Error logining in!!");
+        LOGGER.infoLevel("Error logining in!!");
         return "Failure to login";
     }
 

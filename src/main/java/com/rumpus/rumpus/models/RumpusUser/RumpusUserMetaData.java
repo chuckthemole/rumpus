@@ -5,12 +5,18 @@ import java.util.Map;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 
+import com.rumpus.common.ICommon;
 import com.rumpus.common.Builder.LogBuilder;
+import com.rumpus.common.Log.CommonLogging;
+import com.rumpus.common.Log.ICommonLogger;
 import com.rumpus.common.User.AbstractCommonUserMetaData;
 
 public class RumpusUserMetaData extends AbstractCommonUserMetaData<RumpusUserMetaData> {
 
-    private static final long serialVersionUID = RUMPUS_USER_META_DATA_UID;
+    private static final ICommonLogger LOGGER = CommonLogging
+            .createLogger(RumpusUserMetaData.class);
+
+    private static final long serialVersionUID = ICommon.RUMPUS_USER_META_DATA_UID;
     transient private static final String NAME = "RumpusUserMetaData";
 
     /**
@@ -43,8 +49,8 @@ public class RumpusUserMetaData extends AbstractCommonUserMetaData<RumpusUserMet
         } catch (ClassNotFoundException | IOException e) {
             // TODO Auto-generated catch block
             // e.printStackTrace();
-            LOG("TODO: catch error in RumpusUserMetaData");
-            LOG(e.getMessage());
+            LOGGER.infoLevel("TODO: catch error in RumpusUserMetaData");
+            LOGGER.infoLevel(e.getMessage());
         }
     }
 
@@ -83,22 +89,22 @@ public class RumpusUserMetaData extends AbstractCommonUserMetaData<RumpusUserMet
         String log = LogBuilder.logBuilderFromStringArgs(
                 RumpusUserMetaData.class,
                 "RumpusUserMetaData::init()").toString();
-        LOG(log);
+        LOGGER.infoLevel(log);
         if (metaList == null) {
             log = LogBuilder.logBuilderFromStringArgsNoSpaces(
                     RumpusUserMetaData.class,
                     "Provided metaList is null").toString();
-            LOG(log);
+            LOGGER.infoLevel(log);
         } else if (metaList.isEmpty()) {
             log = LogBuilder.logBuilderFromStringArgsNoSpaces(
                     RumpusUserMetaData.class,
                     "Provided metaList is empty").toString();
-            LOG(log);
+            LOGGER.infoLevel(log);
         } else {
             for (Map<String, String> map : metaList) {
                 log = LogBuilder.logBuilderFromStringArgs(RumpusUserMetaData.class, "New Map:")
                         .toString();
-                LOG(log);
+                LOGGER.infoLevel(log);
                 map.forEach((key, value) -> {
                     final String mapLog = LogBuilder.logBuilderFromStringArgs(
                             RumpusUserMetaData.class,
@@ -106,7 +112,7 @@ public class RumpusUserMetaData extends AbstractCommonUserMetaData<RumpusUserMet
                             key,
                             value,
                             "\n").toString();
-                    LOG(mapLog);
+                    LOGGER.infoLevel(mapLog);
                 });
             }
         }
@@ -115,7 +121,7 @@ public class RumpusUserMetaData extends AbstractCommonUserMetaData<RumpusUserMet
     // overriding these serializer methods here. right now just using defaults but
     // can customize as commented out below. 2023/6/28
     protected void writeObject(java.io.ObjectOutputStream out) throws IOException {
-        LOG("RumpusUserMetaData::writeObject()");
+        LOGGER.infoLevel("RumpusUserMetaData::writeObject()");
         out.defaultWriteObject();
         // out.writeObject(this.getCreationTime());
         // out.writeChars(this.photoLink);
@@ -123,7 +129,7 @@ public class RumpusUserMetaData extends AbstractCommonUserMetaData<RumpusUserMet
     }
 
     protected void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
-        LOG("RumpusUserMetaData::readObject()");
+        LOGGER.infoLevel("RumpusUserMetaData::readObject()");
         in.defaultReadObject();
         // try {
         // this.creationTime = (Instant) stream.readObject();
@@ -140,7 +146,7 @@ public class RumpusUserMetaData extends AbstractCommonUserMetaData<RumpusUserMet
 
     @Override
     public Map<String, Object> getMetaAttributesMap() {
-        LOG("RumpusUserMetaData::getModelAttributesMap()");
+        LOGGER.infoLevel("RumpusUserMetaData::getModelAttributesMap()");
         Map<String, Object> modelAttributesMap = Map.of(
                 USER_CREATION_DATE_TIME, (String) this.getStandardFormattedCreationTime(),
                 USER_PHOTO_LINK, (String) this.getPhotoLink(),

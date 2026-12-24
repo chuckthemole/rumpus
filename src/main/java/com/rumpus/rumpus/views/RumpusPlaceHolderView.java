@@ -1,5 +1,6 @@
 package com.rumpus.rumpus.views;
 
+import com.rumpus.common.ICommon;
 import com.rumpus.common.Builder.LogBuilder;
 import com.rumpus.common.views.CSSFramework.Bulma.CommonComponents.BulmaAside;
 import com.rumpus.common.views.CSSFramework.Bulma.CommonComponents.BulmaBreadcrumb;
@@ -86,7 +87,7 @@ public class RumpusPlaceHolderView extends AbstractPlaceHolderTemplate {
         final String log = LogBuilder.logBuilderFromStringArgsNoSpaces(
                 "DEBUG ASIDE: ",
                 this.get(AbstractTemplate.TEMPLATE_ASIDE).toString()).toString();
-        LOG(log);
+        ICommon.LOG(RumpusPlaceHolderView.class, log);
         return head;
     }
 }

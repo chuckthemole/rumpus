@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
+import com.rumpus.common.ICommon;
 import com.rumpus.common.util.Pair;
 import com.rumpus.common.views.Footer;
 import com.rumpus.common.views.Header;
@@ -162,24 +163,24 @@ public class RumpusViewLoader extends AbstractViews {
         for (Pair<String, List<String>> column : this.footerColumns) {
             this.footer.add(column.getFirst(), column.getSecond());
         }
-        return SUCCESS;
+        return ICommon.SUCCESS;
     }
 
     @Override
     protected int initHeader() {
         super.header = Header.create(navbarBrand, navbarItemsStart, navbarItemsEnd);
-        return SUCCESS;
+        return ICommon.SUCCESS;
     }
 
     @Override
     protected int initBody() {
-        return SUCCESS; // placeholder
+        return ICommon.SUCCESS; // placeholder
     }
 
     @Override
     protected int initUserTable() {
         super.userTable = new ComponentUserTable(CSS_FRAMEWORK);
-        return SUCCESS;
+        return ICommon.SUCCESS;
     }
 
     @Override
@@ -190,7 +191,7 @@ public class RumpusViewLoader extends AbstractViews {
                 com.rumpus.common.views.Resource.ResourceType.IMAGE,
                 com.rumpus.common.views.Resource.StorageType.LOCAL,
                 "https://bulma.io/images/bulma-logo.png");
-        return SUCCESS;
+        return ICommon.SUCCESS;
     }
 
     @Override
@@ -199,13 +200,13 @@ public class RumpusViewLoader extends AbstractViews {
                 RUMPUS_USER_VIEW_TEMPLATE,
                 new RumpusAdminUserView(
                         userFactory.createUser(
-                                EMPTY_UUID,
-                                USERNAME,
-                                EMAIL,
-                                PASSWORD,
+                                ICommon.EMPTY_UUID,
+                                ICommon.USERNAME,
+                                ICommon.EMAIL,
+                                ICommon.PASSWORD,
                                 userFactory.createMetaData()),
                         userFactory));
-        return SUCCESS;
+        return ICommon.SUCCESS;
     }
 
     @Override

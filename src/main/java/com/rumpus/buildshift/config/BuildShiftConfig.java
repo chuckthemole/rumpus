@@ -10,7 +10,6 @@ import org.springframework.context.annotation.Scope;
 
 import jakarta.annotation.PostConstruct;
 
-import com.rumpus.common.AbstractCommonObject;
 import com.rumpus.common.Config.Database.DatabaseConfig;
 import com.rumpus.common.Config.Integration.Notion.NotionProperties;
 import com.rumpus.common.Config.Logging.LoggingConfig;
@@ -20,6 +19,8 @@ import com.rumpus.common.Integrations.notion.NotionIntegration;
 import com.rumpus.common.Integrations.notion.NotionIntegrationLoader;
 import com.rumpus.common.Integrations.notion.NotionIntegrationRegistry;
 import com.rumpus.common.Integrations.notion.NotionResourceType;
+import com.rumpus.common.Log.CommonLogging;
+import com.rumpus.common.Log.ICommonLogger;
 import com.rumpus.common.Log.ICommonLogger.LogLevel;
 
 @Configuration
@@ -30,7 +31,9 @@ import com.rumpus.common.Log.ICommonLogger.LogLevel;
         DatabaseConfig.class,
         ViewsConfig.class
 })
-public class BuildShiftConfig extends AbstractCommonObject {
+public class BuildShiftConfig {
+
+    private static final ICommonLogger LOGGER = CommonLogging.createLogger(BuildShiftConfig.class);
 
     private NotionIntegrationRegistry notionRegistry;
 
@@ -78,9 +81,9 @@ public class BuildShiftConfig extends AbstractCommonObject {
      */
     @PostConstruct
     public void logPostConstructStatus() {
-        LOG(BuildShiftConfig.class, LogLevel.INFO, "===== BuildShiftConfig PostConstruct =====");
-        LOG(BuildShiftConfig.class, LogLevel.INFO, postConstructDebug.toString());
-        LOG(BuildShiftConfig.class, LogLevel.INFO,
+        LOGGER.logAtLevel(LogLevel.INFO, "===== BuildShiftConfig PostConstruct =====");
+        LOGGER.logAtLevel(LogLevel.INFO, postConstructDebug.toString());
+        LOGGER.logAtLevel(LogLevel.INFO,
                 "Loaded Notion registry with "
                         + (notionRegistry != null ? notionRegistry.size() : 0) + " entries.");
     }

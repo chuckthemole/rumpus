@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.RestTemplate;
 
 import com.rumpus.common.Controller.ICommonController;
+import com.rumpus.common.Log.CommonLogging;
+import com.rumpus.common.Log.ICommonLogger;
 import com.rumpus.common.Builder.LogBuilder;
 import com.rumpus.common.Session.CommonSession;
 
@@ -18,6 +20,9 @@ import jakarta.servlet.http.HttpSession;
 @RestController
 @RequestMapping(ICommonController.PATH_PYCOMMON_API)
 public class RumpusPycommonController extends RumpusRestController {
+
+    private static final ICommonLogger LOGGER = CommonLogging
+            .createLogger(RumpusPycommonController.class);
 
     @Autowired
     public RumpusPycommonController() {
@@ -29,7 +34,7 @@ public class RumpusPycommonController extends RumpusRestController {
      */
     @GetMapping(value = "/test")
     public ResponseEntity<CommonSession> test(HttpServletRequest request) {
-        LOG("RumpusPycommonController::test()");
+        LOGGER.infoLevel("RumpusPycommonController::test()");
         HttpSession session = request.getSession();
         final String uri = "http://localhost:8000/voice_assist/";
         RestTemplate restTemplate = new RestTemplate();
@@ -38,14 +43,14 @@ public class RumpusPycommonController extends RumpusRestController {
         final String log = LogBuilder.logBuilderFromStringArgs(
                 "Pycommon call from rest api: ",
                 result).toString();
-        LOG(log);
+        LOGGER.infoLevel(log);
         return new ResponseEntity<CommonSession>(CommonSession.createFromHttpSession(session),
                 HttpStatus.ACCEPTED);
     }
 
     @GetMapping(value = "/scraper_test")
     public ResponseEntity<CommonSession> scraperTest(HttpServletRequest request) {
-        LOG("RumpusPycommonController::scraperTest()");
+        LOGGER.infoLevel("RumpusPycommonController::scraperTest()");
         HttpSession session = request.getSession();
         final String uri = "http://localhost:8000/scraper/chatgpt/";
         RestTemplate restTemplate = new RestTemplate();
@@ -54,7 +59,7 @@ public class RumpusPycommonController extends RumpusRestController {
         final String log = LogBuilder.logBuilderFromStringArgs(
                 "Pycommon scraper test: ",
                 result).toString();
-        LOG(log);
+        LOGGER.infoLevel(log);
         return new ResponseEntity<CommonSession>(CommonSession.createFromHttpSession(session),
                 HttpStatus.ACCEPTED);
     }

@@ -11,6 +11,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.JdbcUserDetailsManager;
 
+import com.rumpus.common.ICommon;
 import com.rumpus.common.Config.Database.DatabaseConfig;
 import com.rumpus.common.Config.Security.SecurityConfig;
 import com.rumpus.common.Config.User.AbstractCommonUserConfig;
@@ -71,7 +72,11 @@ public class RumpusTestUserConfig
     public RumpusAdminUserView rumpusAdminUserView() {
         return new RumpusAdminUserView(
                 this.userFactory().createUser(
-                        EMPTY_UUID, USERNAME, EMAIL, PASSWORD, this.userFactory().createMetaData()),
+                        ICommon.EMPTY_UUID,
+                        ICommon.USERNAME,
+                        ICommon.EMAIL,
+                        ICommon.PASSWORD,
+                        this.userFactory().createMetaData()),
                 this.userFactory());
     }
 

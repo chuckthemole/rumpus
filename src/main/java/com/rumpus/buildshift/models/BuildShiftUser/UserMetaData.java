@@ -6,9 +6,13 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
+import com.rumpus.common.Log.CommonLogging;
+import com.rumpus.common.Log.ICommonLogger;
 import com.rumpus.common.User.AbstractCommonUserMetaData;
 
 public class UserMetaData extends AbstractCommonUserMetaData<UserMetaData> {
+
+    private static final ICommonLogger LOGGER = CommonLogging.createLogger(UserMetaData.class);
 
     // private static final long serialVersionUID = RUMPUS_USER_META_DATA_UID;
 
@@ -39,8 +43,8 @@ public class UserMetaData extends AbstractCommonUserMetaData<UserMetaData> {
         } catch (ClassNotFoundException | IOException e) {
             // TODO Auto-generated catch block
             // e.printStackTrace();
-            LOG("TODO: catch error in UserMetaData");
-            LOG(e.getMessage());
+            LOGGER.infoLevel("TODO: catch error in UserMetaData");
+            LOGGER.infoLevel(e.getMessage());
         }
     }
 
@@ -60,18 +64,18 @@ public class UserMetaData extends AbstractCommonUserMetaData<UserMetaData> {
     // overriding these serializer methods here. right now just using defaults but
     // can customize as commented out below. 2023/6/28
     protected void writeObject(ObjectOutputStream out) throws IOException {
-        LOG("UserMetaData::writeObject()");
+        LOGGER.infoLevel("UserMetaData::writeObject()");
         out.defaultWriteObject();
     }
 
     protected void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
-        LOG("UserMetaData::readObject()");
+        LOGGER.infoLevel("UserMetaData::readObject()");
         in.defaultReadObject();
     }
 
     @Override
     public Map<String, Object> getMetaAttributesMap() {
-        LOG("UserMetaData::getModelAttributesMap()");
+        LOGGER.infoLevel("UserMetaData::getModelAttributesMap()");
         Map<String, Object> modelAttributesMap = Map.of(
                 USER_CREATION_DATE_TIME, (String) this.getStandardFormattedCreationTime(),
                 USER_PHOTO_LINK, (String) this.getPhotoLink(),

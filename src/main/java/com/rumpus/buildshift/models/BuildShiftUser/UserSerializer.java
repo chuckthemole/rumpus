@@ -47,7 +47,7 @@ public class UserSerializer extends AbstractCommonUserSerializer<User, UserMetaD
         String username = "";
         String email = "";
         String password = "";
-        UUID userId = EMPTY_UUID;
+        UUID userId = ICommon.EMPTY_UUID;
         UserMetaData metaData = userFactory.createMetaData();
         in.beginObject();
         String fieldname = null;
