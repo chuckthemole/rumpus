@@ -3,6 +3,8 @@ package com.rumpus.rumpus.service;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import com.rumpus.common.Service.User.AbstractUserServiceJpa;
 import com.rumpus.common.User.UserAuthority;
@@ -10,7 +12,9 @@ import com.rumpus.rumpus.data.User.IRumpusUserDaoJpa;
 import com.rumpus.rumpus.models.RumpusUser.RumpusUser;
 import com.rumpus.rumpus.models.RumpusUser.RumpusUserMetaData;
 
-public class RumpusUserServiceJpa extends AbstractUserServiceJpa<RumpusUser, RumpusUserMetaData> {
+public class RumpusUserServiceJpa
+        extends
+            AbstractUserServiceJpa<RumpusUser, RumpusUserMetaData, IRumpusUserDaoJpa> {
 
     @Autowired
     public RumpusUserServiceJpa(IRumpusUserDaoJpa userDaoJpa) {
@@ -38,5 +42,11 @@ public class RumpusUserServiceJpa extends AbstractUserServiceJpa<RumpusUser, Rum
     public boolean existsByAuthority(String authority) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'existsByAuthority'");
+    }
+
+    @Override
+    public Page<RumpusUser> getAll(Pageable pageable) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getAll'");
     }
 }

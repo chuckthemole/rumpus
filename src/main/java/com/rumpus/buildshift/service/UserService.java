@@ -11,7 +11,9 @@ import com.rumpus.common.Dao.User.IUserAuthorityDao;
 import com.rumpus.common.Service.User.AbstractUserService;
 import com.rumpus.common.Service.User.UserSecurityService;
 
-public class UserService extends AbstractUserService<User, UserMetaData> implements IUserService {
+public class UserService extends AbstractUserService<User, UserMetaData, IUserDao>
+        implements
+            IUserService {
 
     public UserService(
             IUserDao userDao,

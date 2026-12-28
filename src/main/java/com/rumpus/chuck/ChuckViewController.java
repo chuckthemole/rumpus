@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.rumpus.chuck.views.ChuckViewLoader;
 import com.rumpus.common.Controller.View.AbstractViewController;
 import com.rumpus.common.Service.User.AbstractUserService;
+import com.rumpus.rumpus.data.User.RumpusUserDao;
 import com.rumpus.rumpus.models.RumpusUser.RumpusUser;
 import com.rumpus.rumpus.models.RumpusUser.RumpusUserMetaData;
 import com.rumpus.rumpus.views.RumpusAdminUserView;
@@ -21,16 +22,9 @@ import com.rumpus.rumpus.views.RumpusAdminUserView;
 @CrossOrigin(origins = {ChuckController.CHARLES_PIKAART_THOMAS_DEV_URI,
         ChuckController.CHARLES_PIKAART_THOMAS_BETA_URI,
         ChuckController.CHARLES_PIKAART_THOMAS_LIVE_URI})
-public class ChuckViewController extends AbstractViewController< // TODO: using rumpus stuff here
-                                                                 // for now. should change to chuck
-                                                                 // stuff
-        RumpusUser, RumpusUserMetaData, AbstractUserService<RumpusUser, RumpusUserMetaData>, // TODO:
-                                                                                             // Change
-                                                                                             // to
-                                                                                             // ChuckUserService
-                                                                                             // when
-                                                                                             // created
-        RumpusAdminUserView> {
+public class ChuckViewController
+        extends
+            AbstractViewController<RumpusUser, RumpusUserMetaData, AbstractUserService<RumpusUser, RumpusUserMetaData, RumpusUserDao>, RumpusAdminUserView> {
 
     public ChuckViewController() {
         super(ChuckViewLoader.create());

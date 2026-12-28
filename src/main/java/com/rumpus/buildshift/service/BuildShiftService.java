@@ -4,11 +4,13 @@ import com.rumpus.common.Service.AbstractService;
 import com.rumpus.buildshift.data.IBuildShiftDao;
 import com.rumpus.buildshift.models.BuildShiftModel;
 
-public class BuildShiftService<MODEL extends BuildShiftModel<MODEL, ID>,
-        ID> extends AbstractService<MODEL, ID>
+public class BuildShiftService<MODEL extends BuildShiftModel<MODEL, ID>, ID,
+        DAO extends IBuildShiftDao<MODEL, ID>>
+        extends
+            AbstractService<MODEL, ID, DAO>
         implements
             IBuildShiftService<MODEL, ID> {
-    public BuildShiftService(IBuildShiftDao<MODEL, ID> dao) {
+    public BuildShiftService(DAO dao) {
         super(dao);
     }
 

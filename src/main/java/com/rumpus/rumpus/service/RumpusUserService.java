@@ -20,7 +20,9 @@ import com.rumpus.rumpus.models.RumpusUser.RumpusUserMetaData;
  * {@link com.rumpus.common.Service.User.IUserService} instance in
  * {@link com.rumpus.rumpus.config.RumpusUserConfig}.
  */
-public class RumpusUserService extends AbstractUserService<RumpusUser, RumpusUserMetaData>
+public class RumpusUserService
+        extends
+            AbstractUserService<RumpusUser, RumpusUserMetaData, IRumpusUserDao>
         implements
             IRumpusUserService {
 

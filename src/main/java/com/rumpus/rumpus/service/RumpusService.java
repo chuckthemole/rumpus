@@ -4,11 +4,13 @@ import com.rumpus.common.Service.AbstractService;
 import com.rumpus.rumpus.data.IRumpusDao;
 import com.rumpus.rumpus.models.RumpusModel;
 
-public class RumpusService<MODEL extends RumpusModel<MODEL, ID>,
-        ID> extends AbstractService<MODEL, ID>
+public class RumpusService<MODEL extends RumpusModel<MODEL, ID>, ID,
+        DAO extends IRumpusDao<MODEL, ID>>
+        extends
+            AbstractService<MODEL, ID, DAO>
         implements
             IRumpusService<MODEL, ID> {
-    public RumpusService(IRumpusDao<MODEL, ID> dao) {
+    public RumpusService(DAO dao) {
         super(dao);
     }
 
