@@ -9,6 +9,7 @@ import com.rumpus.common.Config.EventLog.EventLogConfig;
 import com.rumpus.common.Config.Integration.GitHub.GitHubConfig;
 import com.rumpus.common.Config.IssueTracker.IssueTrackerConfig;
 import com.rumpus.common.Config.Scheduled.ScheduledConfig;
+import com.rumpus.common.Config.Scheduled.StringToStatusConverter;
 import com.rumpus.common.Config.Server.ServerConfig;
 import com.rumpus.common.Config.Session.CommonJdbcHttpSessionConfig;
 import com.rumpus.common.Config.Time.TimeConfig;
@@ -27,11 +28,10 @@ import com.rumpus.common.Exception.GlobalApiExceptionHandler;
         IssueTrackerConfig.class,
         EventLogConfig.class,
         GlobalApiExceptionHandler.class,
-        ScheduledConfig.class
+        ScheduledConfig.class,
+        StringToStatusConverter.class
 })
 public class SharedConfig {
-
-    public static final String AUTHORITY_TABLE = "authorities"; // TODO - make this configurable
 
     @Bean
     public AuthenticationChecker authChecker() {
