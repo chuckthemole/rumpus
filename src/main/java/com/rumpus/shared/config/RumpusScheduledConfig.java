@@ -1,0 +1,32 @@
+package com.rumpus.shared.config;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Import;
+
+import com.rumpus.common.Config.Scheduled.ScheduledConfig;
+import com.rumpus.common.Scheduled.ScheduledJobInitializer;
+import com.rumpus.common.Scheduled.ScheduledJobRegistry;
+import com.rumpus.common.Scheduled.ScheduledJobScheduler;
+import com.rumpus.common.Scheduled.Job.TestScheduledJobHandler;
+
+/**
+ * Rumpus application configuration for scheduled jobs.
+ *
+ * Imports the shared scheduled-job infrastructure and registers
+ * application-specific scheduled job handlers.
+ */
+@Configuration
+@Import({
+        // Shared scheduled job infrastructure
+        ScheduledConfig.class,
+
+        // Scheduled job components
+        ScheduledJobRegistry.class,
+        ScheduledJobScheduler.class,
+        ScheduledJobInitializer.class,
+
+        // Rumpus scheduled job handlers
+        TestScheduledJobHandler.class
+})
+public class RumpusScheduledConfig {
+}
