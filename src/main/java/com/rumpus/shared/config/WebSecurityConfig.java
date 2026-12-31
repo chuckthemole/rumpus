@@ -1,6 +1,7 @@
 package com.rumpus.shared.config;
 
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityCustomizer;
@@ -12,18 +13,17 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.DependsOn;
+import org.springframework.context.annotation.Import;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
-import org.springframework.web.cors.CorsConfiguration;
-import org.springframework.web.cors.CorsConfigurationSource;
-import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import com.rumpus.common.Controller.ICommonController;
 import com.rumpus.common.Log.CommonLogging;
 import com.rumpus.common.Log.ICommonLogger;
 import com.rumpus.common.Log.ICommonLogger.LogLevel;
 import com.rumpus.common.ICommon;
-import com.rumpus.common.Config.Security.CorsProperties;
+import com.rumpus.common.Config.Security.CorsConfig;
 import com.rumpus.common.Config.Security.OAuth2.Google.OAuth2Properties;
 import com.rumpus.common.Config.SuccessFailureHandler.AbstractFailureHandler;
 import com.rumpus.common.Config.SuccessFailureHandler.AbstractSuccessHandler;
@@ -49,8 +49,10 @@ import jakarta.servlet.http.HttpServletResponse;
  */
 @Configuration
 @EnableWebSecurity
+@Import({
+        CorsConfig.class
+})
 @EnableConfigurationProperties({
-        CorsProperties.class,
         OAuth2Properties.class,
         OAuth2HandlerProperties.class
 })
@@ -99,7 +101,7 @@ public class WebSecurityConfig {
 
         http
                 .authenticationManager(authenticationManager)
-                .cors().and()
+                .cors(Customizer.withDefaults())
                 .csrf().disable() // Disable for form-based login (temporary)
                 .logout(logout -> logout
                         .logoutUrl("/auth/logout")
@@ -135,6 +137,7 @@ public class WebSecurityConfig {
                 .authenticationEntryPoint(new Unauthorized())
                 .and()
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers(ICommonController.PATH_API_USERS).hasRole(ICommon.ADMIN)
                         .requestMatchers("/auth/login").permitAll()
                         .requestMatchers("/api/auth/**", "/oauth2/**", "/login/oauth2/**")
@@ -174,33 +177,6 @@ public class WebSecurityConfig {
                 .build();
 
         return new InMemoryClientRegistrationRepository(registration);
-    }
-
-    // ============================================================
-    // CORS Configuration
-    // ============================================================
-
-    /**
-     * Configures CORS using Binder to properly parse YAML list properties. Adds all
-     * discovered configuration information to postConstructDebug.
-     */
-    @Bean
-    public CorsConfigurationSource corsConfigurationSource(CorsProperties corsProperties) {
-        CorsConfiguration configuration = new CorsConfiguration();
-
-        configuration.setAllowedOrigins(corsProperties.getOrigins());
-        configuration.setAllowedMethods(corsProperties.getMethods());
-        configuration.setAllowedHeaders(corsProperties.getHeaders());
-        configuration.setAllowCredentials(corsProperties.isCredentials());
-
-        postConstructDebug.append("Loaded CORS Configuration:\n")
-                .append(configuration)
-                .append('\n');
-
-        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", configuration);
-
-        return source;
     }
 
     /**
@@ -248,14 +224,6 @@ public class WebSecurityConfig {
     public void logPostConstructStatus() {
         LOGGER.logAtLevel(LogLevel.INFO, "===== WebSecurityConfig PostConstruct =====");
         LOGGER.logAtLevel(LogLevel.INFO, postConstructDebug.toString());
-    }
-
-    // ============================================================
-    // Logging Utility
-    // ============================================================
-
-    private static void LOG_THIS(String... msg) {
-        LOGGER.logAtLevel(LogLevel.DEBUG, msg);
     }
 
     @Override
