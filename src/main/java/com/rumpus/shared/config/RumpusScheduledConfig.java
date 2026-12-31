@@ -7,7 +7,7 @@ import com.rumpus.common.Config.Scheduled.ScheduledConfig;
 import com.rumpus.common.Scheduled.ScheduledJobInitializer;
 import com.rumpus.common.Scheduled.ScheduledJobRegistry;
 import com.rumpus.common.Scheduled.ScheduledJobScheduler;
-import com.rumpus.common.Scheduled.Job.TestScheduledJobHandler;
+import com.rumpus.common.Scheduled.JobHandler.TestScheduledJobHandler;
 
 /**
  * Rumpus application configuration for scheduled jobs.
