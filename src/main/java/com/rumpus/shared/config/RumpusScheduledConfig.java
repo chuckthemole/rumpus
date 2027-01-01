@@ -5,8 +5,8 @@ import org.springframework.context.annotation.Import;
 
 import com.rumpus.common.Config.Scheduled.ScheduledConfig;
 import com.rumpus.common.Scheduled.ScheduledJobInitializer;
-import com.rumpus.common.Scheduled.ScheduledJobRegistry;
 import com.rumpus.common.Scheduled.ScheduledJobScheduler;
+import com.rumpus.common.Scheduled.JobHandler.ScheduledJobExecutionCleanupHandler;
 import com.rumpus.common.Scheduled.JobHandler.TestScheduledJobHandler;
 
 /**
@@ -21,12 +21,12 @@ import com.rumpus.common.Scheduled.JobHandler.TestScheduledJobHandler;
         ScheduledConfig.class,
 
         // Scheduled job components
-        ScheduledJobRegistry.class,
         ScheduledJobScheduler.class,
         ScheduledJobInitializer.class,
 
         // Rumpus scheduled job handlers
-        TestScheduledJobHandler.class
+        TestScheduledJobHandler.class,
+        ScheduledJobExecutionCleanupHandler.class
 })
 public class RumpusScheduledConfig {
 }
