@@ -8,6 +8,7 @@ import com.rumpus.common.Scheduled.ScheduledJobInitializer;
 import com.rumpus.common.Scheduled.ScheduledJobScheduler;
 import com.rumpus.common.Scheduled.JobHandler.ScheduledJobExecutionCleanupHandler;
 import com.rumpus.common.Scheduled.JobHandler.TestScheduledJobHandler;
+import com.rumpus.common.Scheduled.JobHandler.LongRunningTestScheduledJobHandler;
 
 /**
  * Rumpus application configuration for scheduled jobs.
@@ -26,7 +27,8 @@ import com.rumpus.common.Scheduled.JobHandler.TestScheduledJobHandler;
 
         // Rumpus scheduled job handlers
         TestScheduledJobHandler.class,
-        ScheduledJobExecutionCleanupHandler.class
+        ScheduledJobExecutionCleanupHandler.class,
+        LongRunningTestScheduledJobHandler.class
 })
 public class RumpusScheduledConfig {
 }
